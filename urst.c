@@ -244,9 +244,11 @@ static void __exit urst_remove(struct platform_device *pdev)
 #endif
 }
 
-static const struct of_device_id urst_dt_match[] = { { .compatible =
-							       "opsy,urst" },
-						     {} };
+static const struct of_device_id urst_dt_match[] = {
+	{ .compatible = "coqos,urst" },
+	{ .compatible = "opsy,urst" },
+	{}
+};
 
 static struct platform_driver urst_driver = {
 	.driver = {
