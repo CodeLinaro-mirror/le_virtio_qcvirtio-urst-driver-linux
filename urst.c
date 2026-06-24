@@ -232,7 +232,7 @@ static int __init urst_probe(struct platform_device *pdev)
 #if LINUX_VERSION_CODE < KERNEL_VERSION(6, 11, 0)
 static int __exit urst_remove(struct platform_device *pdev)
 #else
-static void __exit urst_remove(struct platform_device *pdev)
+static void urst_remove(struct platform_device *pdev)
 #endif
 {
 	struct urst_device *urst_dev = platform_get_drvdata(pdev);
@@ -255,7 +255,11 @@ static struct platform_driver urst_driver = {
 		.name = "urst",
 		.of_match_table = urst_dt_match,
 	},
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 11, 0)
 	.remove = __exit_p(urst_remove),
+#else
+	.remove = urst_remove,
+#endif
 };
 
 module_platform_driver_probe(urst_driver, urst_probe);
